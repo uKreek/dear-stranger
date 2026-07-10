@@ -13,11 +13,11 @@ import (
 )
 
 type Note struct {
-	ID        int       `json:"id"`
-	Category  string    `json:"category"`
-	Content   string    `json:"content"`
-	Author    string    `json:"author"`
-	CreatedAt time.Time `json:"created_at"`
+	ID        int    `json:"id"`
+	Category  string `json:"category"`
+	Content   string `json:"content"`
+	Author    string `json:"author"`
+	CreatedAt string `json:"created_at"`
 }
 
 var db *sql.DB
@@ -47,7 +47,7 @@ func initDB() {
 		id INTEGER PRIMARY KEY AUTOINCREMENT,
 		category TEXT NOT NULL,
 		content TEXT NOT NULL,
-		author TEXT DEFAULT 'проходимец',
+		author TEXT DEFAULT 'незнакомец',
 		created_at TEXT DEFAULT CURRENT_TIMESTAMP
 	);`
 	_, err := db.Exec(query)
@@ -121,10 +121,25 @@ func getNotesByCategory(category string) ([]Note, error) {
 	var notes []Note
 	for rows.Next() {
 		var n Note
+		var dbTime string
 
-		err := rows.Scan(&n.ID, &n.Category, &n.Content, &n.Author, &n.CreatedAt)
+		err := rows.Scan(&n.ID, &n.Category, &n.Content, &n.Author, &dbTime)
 		if err != nil {
 			return nil, err
+		}
+
+		dbTime = strings.ReplaceAll(dbTime, "T", " ")
+		dbTime = strings.ReplaceAll(dbTime, "Z", "")
+
+		if strings.Contains(dbTime, ".") {
+			dbTime = strings.Split(dbTime, ".")[0]
+		}
+
+		parsedTime, err := time.Parse("2006-01-02 15:04:05", dbTime)
+		if err != nil {
+			n.CreatedAt = dbTime
+		} else {
+			n.CreatedAt = parsedTime.Format("15:04 02.01.06")
 		}
 
 		notes = append(notes, n)

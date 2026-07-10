@@ -46,20 +46,7 @@ document.addEventListener('DOMContentLoaded', () => {
         // страшный парсер
         const dateDiv = document.createElement('div');
         dateDiv.className = 'created-at';
-        let formattedDate = created_at;
-        if (created_at) {
-            const d = new Date(created_at);   
-            if (!isNaN(d.getTime())) {
-                const hh = String(d.getHours()).padStart(2, '0');
-                const mm = String(d.getMinutes()).padStart(2, '0');
-                const dd = String(d.getDate()).padStart(2, '0');
-                const MM = String(d.getMonth() + 1).padStart(2, '0'); 
-                const yy = String(d.getFullYear()).slice(-2); 
-                
-                formattedDate = `${hh}:${mm} ${dd}.${MM}.${yy}`;
-            }
-        }    
-        dateDiv.innerText = formattedDate;
+        dateDiv.innerText = created_at || '';
         metaDiv.appendChild(dateDiv);
         
         noteDiv.appendChild(metaDiv);
