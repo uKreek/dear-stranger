@@ -1,0 +1,160 @@
+:root {
+    --paper-color: rgb(228, 198, 154);
+    --note-color: rgb(227, 209, 185);
+    --border-color: rgb(50, 26, 4);
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #27336c;
+    background-image: url('assets/notebook.png');
+    overflow: hidden;
+}
+
+.diary-container {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+}
+
+.sheet {
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    overflow-x: hidden;
+    margin-bottom: 3%;
+    width: 50%;
+    padding: 3%;    
+    background-color: var(--paper-color);
+    border: 5px solid rgb(50, 26, 4);
+    border-top: 0;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 12pt;
+    color: #000000;
+}
+
+.sheet::-webkit-scrollbar {
+    background-color: rgb(158, 122, 67);
+}
+
+.sheet::-webkit-scrollbar-thumb {
+    background-color: rgb(202, 175, 131);
+    border-radius: 3px;
+    border: 3px solid rgb(125, 96, 67);
+}
+
+@media (max-width: 430px) {
+    .sheet {
+        width: 80%;
+        font-size: 8pt;
+    }
+}
+
+.note-item {
+    margin-bottom: 3%;
+    padding: 3% 3% 1%;
+    background-color: var(--note-color);
+    border: 4px dashed rgb(50, 26, 4);
+}
+
+.note-content {
+    text-align: left;
+    font-family: inherit;
+    font-size: inherit;
+    line-height: 1.5;
+}
+
+.note-meta {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    font-size: 10pt;
+}
+
+@media (max-width: 430px) {
+    .note-meta {
+        font-size: 8px;
+    }
+}
+
+.note-author {
+    margin: 3% 0% 1%;
+    font-family: inherit;
+    font-size: inherit;
+    color: rgb(14, 57, 142);
+}
+
+.created-at {
+    margin: 3% 0% 1%;
+    font-family: inherit;
+    font-size: 10pt * 0.5;
+    color: rgb(14, 57, 142);
+}
+
+
+.signature-label {
+    margin: 3% 0% 3%;
+    background: transparent;
+    border: none;
+    font-family: inherit;
+    font-size: inherit;
+}
+
+
+.hidden {
+    display: none;
+}
+
+.add-button {
+    margin: 3% 0% 3%;
+    padding: 0;
+    background: transparent;
+    color: rgb(61, 61, 61);
+    border: none;
+    font-family: inherit;
+    font-size: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.new-note {
+    margin-bottom: 3%;
+    padding: 3%;
+    text-align: left;
+    background-color: var(--note-color);
+    border: 4px dashed rgb(50, 26, 4);
+}
+
+.input-area {
+    width: 100%;
+    padding: 2px;
+    background: transparent;
+    border: none;
+    outline: none;
+    font-family: inherit;
+    font-size: inherit;
+    line-height: 1.5;
+}
+
+.form-buttons {
+    display: flexbox;
+}
+
+.form-button {
+    margin: 3% 0% 3%;
+    padding: 0;
+    background: transparent;
+    color: rgb(76, 76, 76);
+    border: none;
+    font-family: inherit;
+    font-size: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+

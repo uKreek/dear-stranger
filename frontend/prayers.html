@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0", user-scalable="no">
+    <title>Молитвы</title>
+        <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="css/note.css">
+</head>
+<body>
+    <div class="diary-container">
+        <div class="sheet" id="scroll-area">
+            <button class="add-button" id="add-btn">[добавить]</button>
+            <div class="new-note hidden" id="new-note">
+                <div class="input-area" id="input-form">                
+                    <textarea class="input-area" id="poetry-input" placeholder="Хочу сказать Тебе..." required></textarea>
+                    <label class="signature-label" for="author-input">подпись:</label>
+                    <input type="text" class="signature-label" id="author-input" placeholder="незнакомец" autocomplete="off" maxlength="20">
+                    <div class="form-buttons">
+                        <button class="form-button" id="save-btn">[увековечить]</button>
+                        <button class="form-button" id="cancel-btn">[отменить]</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="js/note.js"></script>
+</body>
+</html>

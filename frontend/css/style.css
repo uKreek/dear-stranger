@@ -1,0 +1,82 @@
+:root {
+    --bg-color: rgb(46, 35, 103);
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--bg-color);
+
+}
+
+.room-container {
+    width: 100vw;
+    height: 100vh;
+    display: block;
+
+    image-rendering: pixelated;
+}
+
+.book-click-area {
+        fill: transparent;
+        pointer-events: all;
+    }
+
+.book-highlight {
+    /* transition: fill 0.2s ease-in-out; */
+    fill: rgba(255, 255, 255, 0);
+}
+
+.book-title {
+    font-family: 'Press Start 2P', monospace; 
+    font-size: 9px;       
+    fill: #d8d8d8;
+    
+    opacity: 0;
+    transition: opacity 0.15s ease-in-out;
+}
+
+.book-stroke {
+    opacity: 0;
+    pointer-events: none;
+    image-rendering: pixelated;
+}
+
+
+/* ================ BOOK TITLES ================ */
+
+.room-container:has(.poetry-link:hover) .poetry-title {
+    opacity: 1;
+}
+
+.room-container:has(.dreams-link:hover) .dreams-title {
+    opacity: 1;
+}
+
+.room-container:has(.discoveries-link:hover) .discoveries-title {
+    opacity: 1;
+}
+
+.room-container:has(.prayers-link:hover) .prayers-title {
+    opacity: 1;
+} 
+
+/* ================ BOOK STROKES ================ */
+
+.room-container:has(.poetry-link:hover) .poetry-stroke {
+    opacity: 1;
+}
+
+.room-container:has(.dreams-link:hover) .dreams-stroke {
+    opacity: 1;
+}
+
+.room-container:has(.discoveries-link:hover) .discoveries-stroke {
+    opacity: 1;
+}
+
+.room-container:has(.prayers-link:hover) .prayers-stroke {
+    opacity: 1;
+}
