@@ -4,6 +4,7 @@ services:
   backend-app:
     build: ./backend
     container_name: diary_backend
+    restart: unless-stopped
     volumes:
       - sqlite_data:/app
     expose:
@@ -12,6 +13,7 @@ services:
   web-server:
     image: nginx:alpine
     container_name: diary_nginx
+    restart: unless-stopped
     ports:
       - "8081:80"
     volumes:
@@ -23,6 +25,7 @@ services:
   sqlite-web:
     image: ghcr.io/coleifer/sqlite-web:latest
     container_name: diary_adminer
+    restart: unless-stopped
     ports:
       - "8082:8080"
     volumes:
