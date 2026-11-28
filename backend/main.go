@@ -9,7 +9,7 @@ import (
 	"strings"
 	"time"
 
-	_ "github.com/mattn/go-sqlite3"
+	_ "github.com/go-sql-driver/mysql"
 )
 
 type Note struct {
@@ -24,7 +24,7 @@ var db *sql.DB
 
 func main() {
 	var err error
-	db, err = sql.Open("sqlite3", "./diary.db")
+	db, err = sql.Open("mysql", "./diary.db")
 	if err != nil {
 		log.Fatal(err)
 	}
